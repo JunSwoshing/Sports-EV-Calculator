@@ -1,0 +1,265 @@
+{
+  "league": "nfl",
+  "season": 2025,
+  "through_week": 22,
+  "hfa": 2.0929,
+  "sigma": 13.5,
+  "teams": [
+    {
+      "team": "SEA",
+      "net_pts": 8.38,
+      "off_pts": 1.827,
+      "def_pts": 4.779,
+      "st_pts": 1.764,
+      "games_played": 19
+    },
+    {
+      "team": "LA",
+      "net_pts": 6.781,
+      "off_pts": 5.628,
+      "def_pts": 2.393,
+      "st_pts": -1.348,
+      "games_played": 20
+    },
+    {
+      "team": "HOU",
+      "net_pts": 6.111,
+      "off_pts": -0.896,
+      "def_pts": 6.328,
+      "st_pts": 0.327,
+      "games_played": 19
+    },
+    {
+      "team": "DET",
+      "net_pts": 5.49,
+      "off_pts": 2.13,
+      "def_pts": 0.745,
+      "st_pts": 0.496,
+      "games_played": 17
+    },
+    {
+      "team": "BUF",
+      "net_pts": 5.381,
+      "off_pts": 4.611,
+      "def_pts": -0.531,
+      "st_pts": -0.06,
+      "games_played": 19
+    },
+    {
+      "team": "JAX",
+      "net_pts": 4.496,
+      "off_pts": 1.082,
+      "def_pts": 2.945,
+      "st_pts": 1.348,
+      "games_played": 18
+    },
+    {
+      "team": "PHI",
+      "net_pts": 3.746,
+      "off_pts": -0.555,
+      "def_pts": 3.558,
+      "st_pts": -0.804,
+      "games_played": 18
+    },
+    {
+      "team": "DEN",
+      "net_pts": 3.274,
+      "off_pts": 0.373,
+      "def_pts": 2.806,
+      "st_pts": -0.787,
+      "games_played": 19
+    },
+    {
+      "team": "IND",
+      "net_pts": 3.08,
+      "off_pts": 3.096,
+      "def_pts": -0.294,
+      "st_pts": 1.128,
+      "games_played": 17
+    },
+    {
+      "team": "GB",
+      "net_pts": 2.737,
+      "off_pts": 3.439,
+      "def_pts": -1.236,
+      "st_pts": -0.587,
+      "games_played": 18
+    },
+    {
+      "team": "SF",
+      "net_pts": 2.533,
+      "off_pts": 3.128,
+      "def_pts": -2.068,
+      "st_pts": 1.536,
+      "games_played": 19
+    },
+    {
+      "team": "BAL",
+      "net_pts": 2.47,
+      "off_pts": 0.978,
+      "def_pts": -1.071,
+      "st_pts": 0.532,
+      "games_played": 17
+    },
+    {
+      "team": "NE",
+      "net_pts": 2.413,
+      "off_pts": 2.951,
+      "def_pts": 1.909,
+      "st_pts": -1.302,
+      "games_played": 20
+    },
+    {
+      "team": "KC",
+      "net_pts": 2.253,
+      "off_pts": 1.183,
+      "def_pts": 0.622,
+      "st_pts": -0.092,
+      "games_played": 17
+    },
+    {
+      "team": "LAC",
+      "net_pts": 1.24,
+      "off_pts": -1.124,
+      "def_pts": 2.222,
+      "st_pts": -0.215,
+      "games_played": 18
+    },
+    {
+      "team": "CHI",
+      "net_pts": 0.973,
+      "off_pts": 2.251,
+      "def_pts": -0.67,
+      "st_pts": -0.216,
+      "games_played": 19
+    },
+    {
+      "team": "MIN",
+      "net_pts": 0.557,
+      "off_pts": -4.279,
+      "def_pts": 3.974,
+      "st_pts": 0.27,
+      "games_played": 17
+    },
+    {
+      "team": "PIT",
+      "net_pts": 0.055,
+      "off_pts": -0.193,
+      "def_pts": -0.893,
+      "st_pts": 0.609,
+      "games_played": 18
+    },
+    {
+      "team": "TB",
+      "net_pts": -0.378,
+      "off_pts": 0.182,
+      "def_pts": -0.4,
+      "st_pts": -1.048,
+      "games_played": 17
+    },
+    {
+      "team": "DAL",
+      "net_pts": -2.856,
+      "off_pts": 2.624,
+      "def_pts": -5.908,
+      "st_pts": 1.218,
+      "games_played": 17
+    },
+    {
+      "team": "ATL",
+      "net_pts": -3.004,
+      "off_pts": -1.113,
+      "def_pts": 0.197,
+      "st_pts": -1.181,
+      "games_played": 17
+    },
+    {
+      "team": "WAS",
+      "net_pts": -3.21,
+      "off_pts": 0.062,
+      "def_pts": -4.484,
+      "st_pts": 0.262,
+      "games_played": 17
+    },
+    {
+      "team": "MIA",
+      "net_pts": -3.301,
+      "off_pts": -1.406,
+      "def_pts": -3.06,
+      "st_pts": 1.375,
+      "games_played": 17
+    },
+    {
+      "team": "CIN",
+      "net_pts": -3.441,
+      "off_pts": -0.432,
+      "def_pts": -4.612,
+      "st_pts": 1.352,
+      "games_played": 17
+    },
+    {
+      "team": "ARI",
+      "net_pts": -3.526,
+      "off_pts": -0.452,
+      "def_pts": -1.73,
+      "st_pts": -1.696,
+      "games_played": 17
+    },
+    {
+      "team": "CAR",
+      "net_pts": -4.427,
+      "off_pts": -1.707,
+      "def_pts": -1.432,
+      "st_pts": 0.543,
+      "games_played": 18
+    },
+    {
+      "team": "NYG",
+      "net_pts": -4.927,
+      "off_pts": -0.104,
+      "def_pts": -2.392,
+      "st_pts": -1.067,
+      "games_played": 17
+    },
+    {
+      "team": "NO",
+      "net_pts": -5.745,
+      "off_pts": -3.947,
+      "def_pts": 2.345,
+      "st_pts": -2.915,
+      "games_played": 17
+    },
+    {
+      "team": "NYJ",
+      "net_pts": -6.807,
+      "off_pts": -4.788,
+      "def_pts": -4.686,
+      "st_pts": 3.214,
+      "games_played": 17
+    },
+    {
+      "team": "TEN",
+      "net_pts": -7.477,
+      "off_pts": -3.469,
+      "def_pts": -3.066,
+      "st_pts": 0.408,
+      "games_played": 17
+    },
+    {
+      "team": "CLE",
+      "net_pts": -8.648,
+      "off_pts": -7.723,
+      "def_pts": 3.047,
+      "st_pts": -2.178,
+      "games_played": 17
+    },
+    {
+      "team": "LV",
+      "net_pts": -9.253,
+      "off_pts": -6.36,
+      "def_pts": -0.456,
+      "st_pts": -0.874,
+      "games_played": 17
+    }
+  ]
+}

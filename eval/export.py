@@ -88,5 +88,56 @@ def main() -> None:
     print(f"Seasons: {seasons[0]}-{seasons[-1]} ({len(seasons)} seasons), ties (pushes): {ties}")
 
 
+WEB_DATA_DIR = Path(__file__).parent.parent / "web" / "src" / "data"
+
+
+def export_frontend_snapshot() -> None:
+    """
+    Write the current team-ratings snapshot the calculator uses to auto-populate
+    teams. Uses the latest available (season, week) — i.e. end-of-season power
+    ratings — one row per team.
+    """
+    ratings = pd.read_parquet(DATA_CACHE / "ratings.parquet")
+    params = json.loads(PARAMS_PATH.read_text())
+
+    season = int(ratings["season"].max())
+    latest = ratings[ratings["season"] == season]
+    week = int(latest["week"].max())
+    snap = latest[latest["week"] == week].sort_values("net_pts", ascending=False)
+
+    teams = [
+        {
+            "team": row["team"],
+            "net_pts": round(float(row["net_pts"]), 3),
+            "off_pts": round(float(row["off_pts"]), 3),
+            "def_pts": round(float(row["def_pts"]), 3),
+            "st_pts": round(float(row["st_pts"]), 3),
+            "games_played": int(row["games_played"]),
+        }
+        for _, row in snap.iterrows()
+    ]
+
+    payload = {
+        "league": "nfl",
+        "season": season,
+        "through_week": week,
+        "hfa": params["hfa"],
+        "sigma": params["sigma"],
+        "teams": teams,
+    }
+    WEB_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (WEB_DATA_DIR / "ratings.json").write_text(json.dumps(payload, indent=2))
+    print(f"Wrote {len(teams)} team ratings -> web/src/data/ratings.json (season {season}, wk {week})")
+
+    # Copy the backtest results next to it for the in-app calibration plot + verdict.
+    results_path = OUT_DIR / "results.json"
+    if results_path.exists():
+        (WEB_DATA_DIR / "backtest.json").write_text(results_path.read_text())
+        print("Copied backtest results -> web/src/data/backtest.json")
+    else:
+        print("WARNING: eval/data/results.json missing; run `npm run backtest` first")
+
+
 if __name__ == "__main__":
     main()
+    export_frontend_snapshot()

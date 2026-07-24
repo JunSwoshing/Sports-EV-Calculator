@@ -1,4 +1,4 @@
-import EVCalculator from './EVCalculator.jsx'
+import EVCalculator from './EVCalculator.tsx'
 
 function App() {
   return <EVCalculator />
