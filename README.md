@@ -126,7 +126,7 @@ limitations rather than quietly patched in.
 ### Domain constants
 
 ```
-NFL margin sigma   13.5     NFL home field   1.8 (spec) / 2.09 (fit)   Neutral site   0.0
+NFL margin sigma   13.5     NFL home field   1.8 (reference) / 2.09 (fit)   Neutral site   0.0
 Unit swing (pts a 100-rated unit adds over a 50-rated one):
   Offense 6.0   Defense 4.5   Special teams 1.0   Coaching 0.8
 ```
@@ -178,8 +178,9 @@ To avoid tuning on the test set:
   `k = 600` and cross-season `carryover = 0.65`, chosen from a walk-forward RMSE
   grid whose surface is flat across `k ∈ [600, 1300]`, `carryover ∈ [0.55, 0.85]`
   (the exact value barely matters). These were written to `data/params.json` and
-  committed **before** the evaluation harness was written — the git history proves
-  the ordering (`params.json` lands in commit `feddba5`; the backtest in `8d976db`).
+  committed **before** the evaluation harness was written — the commit that adds the
+  ratings pipeline and `params.json` precedes the commit that adds the backtest, so
+  the git history fixes the ordering.
 - **Tuned / structural, disclosed:** the EPA→points `scale` and `HFA` are ordinary
   least-squares fits given `k` and `carryover`; `σ = 13.5` is a domain constant, not
   fit here. The de-vig method shown by default is proportional.

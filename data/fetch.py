@@ -7,7 +7,7 @@ the backtest reads only the cached files.
 
 Two datasets:
   games   one row per game: teams, final score, and closing spread/moneyline/total.
-  pbp     play-by-play with EPA, used later to derive team ratings (Phase 3).
+  pbp     play-by-play with EPA, used later to derive team ratings.
 
 Line provenance: nflverse schedule lines are CLOSING lines, sourced from Lee
 Sharpe's games dataset. `spread_line` is from the HOME team's perspective

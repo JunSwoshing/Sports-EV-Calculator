@@ -9,7 +9,7 @@ Pipeline, per the build spec:
 
 Nothing here peeks at the future on its own, but leakage-safety is the caller's
 job: `build_asof_ratings` only ever passes rows strictly before the target week.
-The evaluation harness (Phase 4) asserts that.
+The evaluation harness asserts that.
 
 Sign conventions (all EPA/play, league-average-relative):
   off_adj > 0  -> offense adds more expected points than average
@@ -372,7 +372,7 @@ def build(k: float, carryover: float, out_name: str = "ratings.parquet") -> None
         "walkforward_rmse": round(rmse, 4),
         "n_games": int(len(pred)),
         "seasons": [int(games["season"].min()), int(games["season"].max())],
-        "note": "Fit on all seasons via walk-forward RMSE. Locked BEFORE the Phase 4 backtest.",
+        "note": "Fit on all seasons via walk-forward RMSE. Locked BEFORE the backtest.",
     }
     with open(Path(__file__).parent / "params.json", "w") as f:
         json.dump(params, f, indent=2)

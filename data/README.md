@@ -23,7 +23,7 @@ Outputs (git-ignored):
 
 - `cache/games.parquet` — one row per game: teams, final score, and **closing**
   spread / moneyline / total.
-- `cache/pbp.parquet` — play-by-play with EPA, for deriving ratings in Phase 3.
+- `cache/pbp.parquet` — play-by-play with EPA, for deriving the team ratings.
 
 ## Line provenance (read this)
 
@@ -86,10 +86,10 @@ used: `k = 600`, `carryover = 0.65`.
 | Fitted HFA | 2.09 pts |
 
 The model is ~0.3 points **worse** than the closing spread. That is the expected,
-honest result: the closing line is very hard to beat. Phase 4 quantifies whether
+honest result: the closing line is very hard to beat. The backtest quantifies whether
 the model nonetheless has any exploitable disagreement, with confidence intervals.
 
-Params were committed to git **before** the Phase 4 backtest (timestamp = pre-registration).
+Params were committed to git **before** the backtest was written (timestamp = pre-registration).
 
 ### `cache/ratings.parquet`
 

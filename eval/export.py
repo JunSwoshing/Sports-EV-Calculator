@@ -4,7 +4,7 @@ Export the walk-forward backtest dataset to JSON.
 Joins each week-W game to the team ratings that were valid as of the START of
 week W (built by data/ratings.py from strictly-prior data), attaches the closing
 market lines and the realized outcome, and writes a flat JSON array the TS
-evaluation harness consumes. This same file is the Phase-6 precompute.
+evaluation harness consumes. This same file is the deploy-time precompute.
 
 No modeling happens here beyond the join — win probability, de-vig, and metrics
 all live in /core and /eval (TypeScript), so the math has one source of truth.

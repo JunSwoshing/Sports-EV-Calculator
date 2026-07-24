@@ -6,7 +6,7 @@ __pycache__/
 *.log
 .env
 .env.local
-.claude/settings.local.json
+.claude/
 data/cache/
 data/raw/
 *.parquet
