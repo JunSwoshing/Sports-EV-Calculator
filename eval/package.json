@@ -1,0 +1,21 @@
+{
+  "name": "@ev-calc/eval",
+  "version": "1.0.0",
+  "description": "Walk-forward evaluation harness: calibration, Brier, log loss, CLV, ROI with confidence intervals.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "backtest": "tsx backtest.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "tsx": "^4.19.2",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

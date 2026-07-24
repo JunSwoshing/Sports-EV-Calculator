@@ -10,5 +10,6 @@ __pycache__/
 data/cache/
 data/raw/
 *.parquet
+eval/data/backtest.json
 .vite/
 coverage/

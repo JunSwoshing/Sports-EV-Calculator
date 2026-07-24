@@ -1,0 +1,149 @@
+{
+  "seasons": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "nGames": 3704,
+  "accuracy": {
+    "brierModel": 0.2211414945744077,
+    "brierMarket": 0.20848485542100442,
+    "llModel": 0.6323948642388932,
+    "llMarket": 0.6038409390926047,
+    "brierGap": {
+      "point": 0.012656639153403287,
+      "lo": 0.009609672348471099,
+      "hi": 0.015570877940479205
+    },
+    "llGap": {
+      "point": 0.028553925146288517,
+      "lo": 0.021991335092109487,
+      "hi": 0.03554982315973765
+    }
+  },
+  "calibration": [
+    {
+      "lo": 0,
+      "hi": 0.1,
+      "predictedMean": null,
+      "observedRate": null,
+      "count": 0
+    },
+    {
+      "lo": 0.1,
+      "hi": 0.2,
+      "predictedMean": 0.1725558579934066,
+      "observedRate": 0.24,
+      "count": 25
+    },
+    {
+      "lo": 0.2,
+      "hi": 0.3,
+      "predictedMean": 0.2586482783833054,
+      "observedRate": 0.2781456953642384,
+      "count": 151
+    },
+    {
+      "lo": 0.3,
+      "hi": 0.4,
+      "predictedMean": 0.3576769953983814,
+      "observedRate": 0.32413793103448274,
+      "count": 435
+    },
+    {
+      "lo": 0.4,
+      "hi": 0.5,
+      "predictedMean": 0.4545804782153659,
+      "observedRate": 0.43522561863173215,
+      "count": 687
+    },
+    {
+      "lo": 0.5,
+      "hi": 0.6,
+      "predictedMean": 0.5513028552424291,
+      "observedRate": 0.5500550055005501,
+      "count": 909
+    },
+    {
+      "lo": 0.6,
+      "hi": 0.7,
+      "predictedMean": 0.6483815111916243,
+      "observedRate": 0.6620428751576293,
+      "count": 793
+    },
+    {
+      "lo": 0.7,
+      "hi": 0.8,
+      "predictedMean": 0.7436927975731956,
+      "observedRate": 0.7509433962264151,
+      "count": 530
+    },
+    {
+      "lo": 0.8,
+      "hi": 0.9,
+      "predictedMean": 0.8350924093580928,
+      "observedRate": 0.8819875776397516,
+      "count": 161
+    },
+    {
+      "lo": 0.9,
+      "hi": 1,
+      "predictedMean": 0.9180062657031697,
+      "observedRate": 0.8461538461538461,
+      "count": 13
+    }
+  ],
+  "roi": {
+    "flat": {
+      "roi": -0.07263464845654259,
+      "totalStaked": 3029,
+      "totalReturn": -220.0103501748675,
+      "nBets": 3029,
+      "roiLo": -0.12840296976646,
+      "roiHi": -0.015732696034287497
+    },
+    "kelly": {
+      "roi": -0.07053411832079036,
+      "totalStaked": 96.9915936768282,
+      "totalReturn": -6.841216544523422,
+      "nBets": 3029,
+      "roiLo": -0.13419642087113243,
+      "roiHi": -0.009159973389463822
+    },
+    "evThreshold": 0.02,
+    "kellyMultiplier": 0.25
+  },
+  "clv": null,
+  "params": {
+    "k": 600,
+    "carryover": 0.65,
+    "scale": 51.7496,
+    "hfa": 2.0929,
+    "sigma": 13.5,
+    "plays_per_game": 63,
+    "walkforward_rmse": 13.5403,
+    "n_games": 4845,
+    "seasons": [
+      2006,
+      2025
+    ],
+    "note": "Fit on all seasons via walk-forward RMSE. Locked BEFORE the Phase 4 backtest."
+  }
+}
