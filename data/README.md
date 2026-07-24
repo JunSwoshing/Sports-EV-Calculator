@@ -48,6 +48,57 @@ they concentrate in 2006-2009 (early data quality). Spread lines are 100% covere
 a `has_closing_ml` flag so downstream code can filter explicitly rather than
 silently dropping games. Do not treat missing lines as missing-at-random.
 
+## Ratings (`ratings.py`)
+
+Derives team power ratings from play-by-play EPA, replacing the manual sliders.
+
+```bash
+python ratings.py --k 600 --carryover 0.65   # build + cache cache/ratings.parquet
+```
+
+Pipeline:
+
+1. **EPA per play, split by unit** — offense (EPA when `posteam`), defense (EPA
+   allowed when `defteam`, lower is better), special teams (`special == 1`).
+2. **Opponent adjustment** — iterative two-way additive model
+   (`obs_off_epa ≈ league + off[team] + def[opp]`), solved by alternating
+   play-weighted means until convergence.
+3. **Regression to the mean** — each unit shrunk by `weight = n / (n + k)`.
+   Early weeks (small `n`) shrink hard toward the prior; later weeks trust the
+   sample. `k` is **fit on data**, not guessed.
+4. **Cross-season carryover** — a season's shrinkage target is the previous
+   season's ending rating × `carryover`, not zero, so week 1 isn't a blank slate.
+5. **Points scale** — a single fitted `scale` maps net EPA/play to points:
+   `projected_margin = net_pts[home] − net_pts[away] + hfa`.
+
+### Fitted hyperparameters (`params.json`)
+
+`k` and `carryover` were fit by minimizing **strict walk-forward** margin RMSE
+(each game predicted only from prior-week and prior-season data) over a grid. The
+RMSE surface is flat across `k ∈ [600, 1300]`, `carryover ∈ [0.55, 0.85]` — the
+exact value barely matters — so locked, round values from the plateau center are
+used: `k = 600`, `carryover = 0.65`.
+
+| Metric | Value |
+|---|---|
+| Model walk-forward margin RMSE | **13.54** |
+| Market closing-spread RMSE | **13.21** |
+| Fitted HFA | 2.09 pts |
+
+The model is ~0.3 points **worse** than the closing spread. That is the expected,
+honest result: the closing line is very hard to beat. Phase 4 quantifies whether
+the model nonetheless has any exploitable disagreement, with confidence intervals.
+
+Params were committed to git **before** the Phase 4 backtest (timestamp = pre-registration).
+
+### `cache/ratings.parquet`
+
+One row per `(season, week, team)`, as-of the **start** of that week (prior data
+only). `net_pts` is the power rating that feeds the margin. `off_pts` / `def_pts`
+(positive = good defense) / `st_pts` are this-season components for display and do
+**not** sum to `net_pts` when a carryover prior is in effect (the prior is applied
+once, to the net). `games_played` shows how settled the rating is.
+
 ## NBA
 
 NBA closing-line history has no free equivalent to nflverse and likely needs a paid

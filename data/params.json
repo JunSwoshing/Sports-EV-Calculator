@@ -1,0 +1,15 @@
+{
+  "k": 600.0,
+  "carryover": 0.65,
+  "scale": 51.7496,
+  "hfa": 2.0929,
+  "sigma": 13.5,
+  "plays_per_game": 63.0,
+  "walkforward_rmse": 13.5403,
+  "n_games": 4845,
+  "seasons": [
+    2006,
+    2025
+  ],
+  "note": "Fit on all seasons via walk-forward RMSE. Locked BEFORE the Phase 4 backtest."
+}

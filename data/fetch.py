@@ -91,22 +91,46 @@ def report_coverage(games: pd.DataFrame) -> None:
             print(f"    {season}: {n} missing")
 
 
+PBP_COLUMNS = [
+    "game_id",
+    "season",
+    "week",
+    "posteam",
+    "defteam",
+    "home_team",
+    "away_team",
+    "play_type",
+    "special",
+    "epa",
+]
+
+
 def fetch_pbp(seasons: list[int]) -> pd.DataFrame:
-    # EPA + the fields needed to split offense/defense/special-teams contribution.
-    cols = [
-        "game_id",
-        "season",
-        "week",
-        "posteam",
-        "defteam",
-        "home_team",
-        "away_team",
-        "play_type",
-        "special",
-        "epa",
-    ]
-    df = nfl.import_pbp_data(seasons, columns=cols, downcast=True, cache=False)
-    return df
+    """
+    Fetch play-by-play one season at a time.
+
+    Pulling all 20 seasons in a single call stalls silently on a flaky
+    connection with no way to see progress or recover. Per-season fetches are
+    cached individually so a stall costs one season, not the whole run, and a
+    re-run resumes from where it stopped.
+    """
+    per_season_dir = CACHE_DIR / "pbp_seasons"
+    per_season_dir.mkdir(parents=True, exist_ok=True)
+
+    frames: list[pd.DataFrame] = []
+    for season in seasons:
+        season_path = per_season_dir / f"pbp_{season}.parquet"
+        if season_path.exists():
+            print(f"  [{season}] cached, skipping fetch")
+            frames.append(pd.read_parquet(season_path))
+            continue
+        print(f"  [{season}] fetching...", flush=True)
+        df = nfl.import_pbp_data([season], columns=PBP_COLUMNS, downcast=True, cache=False)
+        df.to_parquet(season_path, index=False)
+        print(f"  [{season}] wrote {len(df)} plays", flush=True)
+        frames.append(df)
+
+    return pd.concat(frames, ignore_index=True)
 
 
 def main() -> int:
